@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:4000
+
+### Health check
+GET {{baseUrl}}/health
+
+### List all items
+GET {{baseUrl}}/api/items
+
+### Filter items by status
+GET {{baseUrl}}/api/items?status=OPEN
+
+### Create an item
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{
+  "title": "Implement rate limiter",
+  "description": "Token bucket per IP",
+  "status": "OPEN"
+}
+
+### Update an item (replace :id)
+PATCH {{baseUrl}}/api/items/REPLACE_WITH_ID
+Content-Type: application/json
+
+{
+  "status": "DONE"
+}
+
+### Delete an item (replace :id)
+DELETE {{baseUrl}}/api/items/REPLACE_WITH_ID
